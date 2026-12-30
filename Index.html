@@ -28,13 +28,15 @@ canvas{display:block}
 @media(orientation:portrait){body{position:fixed;left:100vw;top:0;width:100vh;height:100vw;width:100dvh;height:100dvw;transform-origin:0 0;transform:rotate(90deg)}}
 </style>
 <script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-    "cannon-es": "https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js"
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+      "cannon-es": "https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js"
+    }
   }
-}
 </script>
+
 </head>
 <body>
 <canvas id="speedLines"></canvas>
@@ -53,6 +55,7 @@ canvas{display:block}
 <script type="module">
 import * as THREE from 'three';
 import * as CANNON from 'cannon-es';
+  import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const GraphicsSettings = {
   pixelRatio: Math.min(devicePixelRatio, 1.75),
